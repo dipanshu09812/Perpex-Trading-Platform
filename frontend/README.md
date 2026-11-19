@@ -1,69 +1,91 @@
-# React + TypeScript + Vite
+# Perpex Trading Platform — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend for the **Perpex Perpetual Trading Platform**, built with **React 19**, **TypeScript**, **Vite**, and **TailwindCSS v4**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧰 Tech Stack
 
-## Expanding the ESLint configuration
+| Technology | Purpose |
+|---|---|
+| React 19 | UI framework |
+| TypeScript | Type safety |
+| Vite | Build tool & dev server |
+| TailwindCSS v4 | Utility-first styling |
+| Zustand | Global state management |
+| React Router v7 | Client-side routing |
+| Axios | HTTP requests to backend |
+| React Toastify | Toast notifications |
+| Zod | Schema validation |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js >= 18
+- Backend server running (see `../backend/README.md`)
+
+### Install Dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Run in Development Mode
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+The app will be available at [http://localhost:5173](http://localhost:5173).
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── AuthPage/         # Login & OAuth pages
+│   ├── ChartDashboard/   # TradingView chart integration
+│   ├── Home/             # Main trading dashboard
+│   ├── MarketDataPanel/  # Orderbook & trade history
+│   ├── Navbar/           # Top navigation bar
+│   ├── OrderPanel/       # Place & manage orders
+│   ├── AccountPanel/     # User account & positions
+│   ├── Topbar/           # Asset selector & price ticker
+│   └── ErrorPages/       # 404 & 500 error pages
+├── lib/                  # API clients & helpers
+├── assets/               # Static assets
+├── App.tsx               # Root component & routing
+├── main.tsx              # Entry point
+└── index.css             # Global styles & design tokens
+```
+
+---
+
+## 🌐 Environment
+
+The frontend does **not** require a `.env` file. By default it communicates with the backend at `http://localhost:3000`.
+
+---
+
+## 🔐 Auth Flow
+
+- Supports **Google OAuth** and **GitHub OAuth** via backend redirects
+- JWT is stored in an **HTTP-only cookie** (managed by backend)
+- Protected routes redirect unauthenticated users to `/auth`
