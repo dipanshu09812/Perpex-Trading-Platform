@@ -8,9 +8,6 @@ import NotFound from "./components/ErrorPages/NotFound";
 import ServerError from "./components/ErrorPages/ServerError";
 
 function App() {
-	console.log("[times]", "App");
-	
-
 	return (
 		<Routes>
 			{/* ✅ All routes that need Navbar */}
